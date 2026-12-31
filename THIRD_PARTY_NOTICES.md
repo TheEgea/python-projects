@@ -19,6 +19,12 @@ package's metadata. Their own dependencies are not listed here.
 | pytest | Musica tests | MIT |
 | pygame | Snake | LGPL |
 | openpyxl | Excel | MIT |
+| PyAudio | ControlVoz | MIT |
+| PyAutoGUI | ControlVoz | BSD |
+| pyperclip | ControlVoz | BSD |
+| pyttsx3 | ControlVoz | MPL-2.0 |
+| requests | ControlVoz | Apache-2.0 |
+| SpeechRecognition | ControlVoz | BSD (its package bundles FLAC encoder binaries, GPL) |
 
 External programs, not included: [FFmpeg](https://ffmpeg.org/legal.html) (LGPL or GPL,
 depending on the build). The Musica `Dockerfile` also installs [Deno](https://deno.com/) (MIT).

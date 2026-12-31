@@ -1,0 +1,7 @@
+# Dependencias directas (pip instala las propias de cada sistema)
+PyAudio==0.2.14
+PyAutoGUI==0.9.54
+pyperclip==1.11.0
+pyttsx3==2.99
+requests==2.34.2
+SpeechRecognition==3.14.3
