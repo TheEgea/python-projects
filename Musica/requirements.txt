@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Eloi Egea (https://github.com/TheEgea)
+# Musica — web app de búsqueda y descarga de música
+# Requiere Python 3.10 o superior (ver requires-python en pyproject.toml).
+# Instalar dentro de un entorno virtual (en Debian/Ubuntu y Homebrew instalar en el
+# Python del sistema falla por PEP 668, 'externally-managed-environment'):
+#   Linux/macOS:  python3 -m venv .venv && source .venv/bin/activate
+#                 python3 -m pip install -r requirements.txt
+#   Windows:      py -3 -m venv .venv
+#                 .venv\Scripts\activate.bat   (CMD)   o   .venv\Scripts\Activate.ps1   (PowerShell)
+#                 py -3 -m pip install -r requirements.txt
+# Requisito de sistema: ffmpeg (yt-dlp lo usa para exportar a MP3)
+#   Windows:        winget install Gyan.FFmpeg
+#   Debian/Ubuntu:  sudo apt install ffmpeg
+#   macOS:          brew install ffmpeg
+
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+yt-dlp==2026.8.19
+spotipy==2.26.0
+python-dotenv==1.2.3

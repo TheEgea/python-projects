@@ -1,0 +1,7 @@
+# Los scripts de shell deben conservar saltos de línea LF en cualquier SO;
+# CRLF rompe el shebang (#!/usr/bin/env bash) al ejecutarlos en Linux/macOS.
+*.sh text eol=lf
+
+# Los scripts batch requieren CRLF; con LF puro cmd.exe se come el primer
+# carácter de cada línea (setlocal->etlocal) y el lanzador queda inservible.
+*.bat text eol=crlf

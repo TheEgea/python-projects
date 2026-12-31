@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Copyright (C) 2026 Eloi Egea (https://github.com/TheEgea) -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Musica</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8E%B5</text></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎵</span>
+      <div>
+        <h1>Musica</h1>
+        <p class="tagline">Busca, encola y descarga tu música en MP3</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="buscar">Buscar</button>
+      <button class="tab" data-tab="biblioteca">Biblioteca</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= BUSCAR ================= -->
+    <section id="tab-buscar" class="tab-panel active">
+      <div class="layout">
+        <div class="col-main">
+          <form id="search-form" class="searchbar">
+            <div class="source-toggle" role="tablist">
+              <button type="button" class="src active" data-source="youtube">YouTube</button>
+              <button type="button" class="src" data-source="spotify">Spotify</button>
+            </div>
+            <input id="search-input" type="text" placeholder="Canción o artista…" autocomplete="off">
+            <button type="submit" class="btn primary" id="search-btn">Buscar</button>
+          </form>
+
+          <p id="search-hint" class="hint"></p>
+          <div id="results" class="grid"></div>
+        </div>
+
+        <aside class="col-side">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Cola de descarga <span id="queue-count" class="badge">0</span></h2>
+              <button id="clear-queue" class="btn ghost small">Vaciar</button>
+            </div>
+            <ul id="queue" class="queue"></ul>
+            <button id="download-btn" class="btn primary block" disabled>Descargar todo</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= BIBLIOTECA ================= -->
+    <section id="tab-biblioteca" class="tab-panel">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Biblioteca <span id="lib-count" class="badge">0</span></h2>
+          <div class="row">
+            <button id="dedup-btn" class="btn ghost small">Deduplicar</button>
+            <button id="refresh-lib" class="btn ghost small">Actualizar</button>
+          </div>
+        </div>
+        <p id="lib-folder" class="hint"></p>
+        <div id="dupe-warning" class="dupe-warning" hidden></div>
+        <ul id="library" class="library"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

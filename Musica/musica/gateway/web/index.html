@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Copyright (C) 2026 Eloi Egea (https://github.com/TheEgea) -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎧 Musica · descargas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8E%A7</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎧</span>
+      <div>
+        <h1>Musica</h1>
+        <p class="tagline">Busca en Spotify (o YouTube si falla) o pega un enlace · va a Navidrome y, si quieres, 💾 a tu PC</p>
+      </div>
+    </div>
+    <a class="btn ghost small" href="/app/" title="Abrir Navidrome">Navidrome ↗</a>
+  </header>
+
+  <main>
+    <div class="layout">
+      <div class="col-main">
+        <form id="search-form" class="searchbar">
+          <input id="search-input" type="text" placeholder="Artista, álbum o canción (Spotify)…" autocomplete="off" required minlength="2">
+          <button type="submit" class="btn primary" id="search-btn">Buscar</button>
+        </form>
+        <form id="yt-form" class="searchbar yt">
+          <input id="yt-input" type="url" placeholder="…o enlace de YouTube (vídeo o playlist)" autocomplete="off" required>
+          <button type="submit" class="btn youtube" id="yt-btn">⬇ YouTube</button>
+        </form>
+        <p id="search-hint" class="hint"></p>
+
+        <section id="results" hidden>
+          <h2 class="section-title">Artistas</h2>
+          <div id="artists" class="grid"></div>
+          <h2 class="section-title">Álbumes</h2>
+          <div id="albums" class="grid"></div>
+          <h2 class="section-title">Canciones</h2>
+          <div id="tracks" class="list"></div>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Cola <span id="queue-count" class="badge">0</span></h2>
+            <label class="mp3" title="Al bajar a este PC (💾), convertir a MP3 en vez de opus"><input type="checkbox" id="mp3-toggle"> MP3</label>
+            <button id="refresh-jobs" class="btn ghost small">Actualizar</button>
+          </div>
+          <ul id="jobs" class="queue"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

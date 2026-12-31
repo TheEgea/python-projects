@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Eloi Egea (https://github.com/TheEgea)
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "musica"
+version = "1.0.0"
+description = "Web app para buscar y descargar música en MP3 (YouTube + Spotify)"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+dependencies = [
+    "fastapi==0.141.1",
+    "uvicorn[standard]==0.52.4",
+    "yt-dlp==2026.8.19",
+    "spotipy==2.26.0",
+    "python-dotenv==1.2.3",
+]
+
+# Crea el comando `musica` tras `pip install -e .`
+[project.scripts]
+musica = "musica.__main__:main"
+
+[project.optional-dependencies]
+gateway = ["httpx==0.28.1", "mutagen==1.48.1", "rapidfuzz==3.14.6", "defusedxml==0.7.1"]
+dev = ["pytest==9.1.1"]
+
+[tool.setuptools]
+packages = ["musica", "musica.core", "musica.api", "musica.gateway"]
+
+[tool.setuptools.package-data]
+"musica" = ["web/*", "gateway/assets/*", "gateway/web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

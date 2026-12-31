@@ -1,0 +1,10 @@
+.venv
+build
+dist
+docs
+tests
+__pycache__
+*.spec
+Musica.bat
+musica.sh
+build_exe.py
